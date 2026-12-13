@@ -38,10 +38,11 @@ return
 		return Value
 	end,
 
-	function(Thing)
-		if not Thing then
-			return nil
+	function(Thing:ModuleScript)
+		if Thing:GetAttribute("__rbxm") then
+			local uuid = HttpService:GenerateGUID(false):sub(1, 8)
+			getfenv()[uuid] = Thing
+			return loadstring("script = getfenv()['"..uuid.."']"..Thing.Source)()
 		end
-
 		return require(Thing)
 	end
