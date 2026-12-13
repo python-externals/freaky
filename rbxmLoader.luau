@@ -12,7 +12,7 @@ local function get(id)
 	return nil
 end
 
-return {
+return 
 	function(URL)
 		local Value = nil
 
@@ -45,4 +45,3 @@ return {
 
 		return require(Thing)
 	end
-}
