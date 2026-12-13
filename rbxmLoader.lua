@@ -38,10 +38,14 @@ return
 		return Value
 	end,
 
-	function(Thing)
-		if not Thing then
-			return nil
+	function(Thing:ModuleScript)
+		if Thing:GetAttribute("__rbxm") then
+			local Value
+			spawn(function()
+				local script = Thing
+				Value = require(Thing)
+			end)
+			return Value
 		end
-
 		return require(Thing)
 	end
